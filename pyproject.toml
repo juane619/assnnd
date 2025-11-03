@@ -1,0 +1,31 @@
+[tool.poetry]
+name = "data_transformations"
+version = "0.1.0"
+description = "data transformations"
+authors = ["ThoughtWorks <info@thoughtworks.com>"]
+license = "Apache-License-2.0"
+
+[tool.poetry.dependencies]
+numpy = "^1.20.2"
+pandas = "^2.0.0"
+pyarrow = "^14.0.0"
+pyspark = "3.5.1"
+python = "~3.12"
+fastapi = "^0.120.2"
+uvicorn = "^0.38.0"
+sqlmodel = "^0.0.27"
+prometheus-fastapi-instrumentator = "^7.1.0"
+
+[tool.poetry.dev-dependencies]
+pylint = "^2.8.2"
+pytest = "^6.2.4"
+mypy = "^0.990"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+start-api = "back.api.main:run"
+run-sim = "back.simulator.run_simulation:main"
+load-dw   = "back.core.dw_loader:load_all"
